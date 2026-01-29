@@ -35,6 +35,17 @@ app.use(
   }),
 );
 
+// Simple static weather endpoint for testing
+app.get('/api/weather', (_req, res) => {
+  res.setHeader('Cache-Control', 'no-store');
+  res.json({
+    location: 'Testville',
+    units: 'metric',
+    temperatureC: 21,
+    condition: 'Sunny'
+  });
+});
+
 /**
  * Handle all other requests by rendering the Angular application.
  */

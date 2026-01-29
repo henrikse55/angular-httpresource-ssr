@@ -1,5 +1,6 @@
 import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import {httpResource} from '@angular/common/http';
 
 @Component({
   selector: 'app-root',
@@ -9,4 +10,19 @@ import { RouterOutlet } from '@angular/router';
 })
 export class App {
   protected readonly title = signal('angular-ssr-state');
+  protected readonly weather = httpResource.arrayBuffer(() => "/api/weather", {
+    parse: (response) => {
+      const decoder = new TextDecoder();
+      const message = decoder.decode(response);
+
+      console.log('Array buffer content: ', message);
+      console.log('Array buffer length: ', message.length);
+      return message;
+    }
+  });
+
+  protected reloadData() {
+    console.log('reloadData');
+    this.weather.reload();
+  }
 }
