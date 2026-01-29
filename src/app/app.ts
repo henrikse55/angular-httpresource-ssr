@@ -10,7 +10,10 @@ import {httpResource} from '@angular/common/http';
 })
 export class App {
   protected readonly title = signal('angular-ssr-state');
-  protected readonly weather = httpResource.arrayBuffer(() => "/api/weather", {
+  protected readonly weather = httpResource.arrayBuffer(() => ({
+    url: '/api/weather',
+    //transferCache: false //Fixes [Object object] but causes 2 requests - 1 server-side, 1 client-side
+  }), {
     parse: (response) => {
       const decoder = new TextDecoder();
       const message = decoder.decode(response);
@@ -22,7 +25,6 @@ export class App {
   });
 
   protected reloadData() {
-    console.log('reloadData');
     this.weather.reload();
   }
 }
